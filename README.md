@@ -1,8 +1,7 @@
-# Este projeto está licenciado sob CC BY-NC-ND 4.0 — permitido visualizar e compartilhar para fins de estudo, proibido uso comercial e criação de obras derivadas
 
 
 
-# NewProject004 — CRUD de Pessoas (Jakarta EE + Tomcat)
+# Cesta Solidária — CRUD de Pessoas (Jakarta EE + Tomcat)
 
 Aplicação web didática em **Jakarta EE** que demonstra um CRUD completo
 (Cadastrar, Consultar, Editar e Excluir) de pessoas, com **login por sessão**,
@@ -32,10 +31,10 @@ AutenticacaoFilter  ──►  PessoaServlet (Controller)
 
 - **Model:** `classes/Pessoa.java` (POJO + helpers de senha BCrypt)
 - **DAO:** `dao/PessoaDAO.java` (todo o SQL/JDBC, com `PreparedStatement`)
-- **Controller:** `com/example/newproject004/PessoaServlet.java`
+- **Controller:** `com/santhiago/cestasolidaria/PessoaServlet.java`
 - **View:** `WEB-INF/views/*.jsp` (protegidas: o usuário não abre o JSP direto)
 - **Infra:** `utils/Conexao.java` (pool), `AutenticacaoFilter`, `LoginServlet`
-- **REST:** `PessoaResource` + `HelloResource` (servidos pelo Jersey em `/api`)
+- **REST:** `PessoaResource` (servido pelo Jersey em `/api`)
 
 ## Tecnologias
 
@@ -75,7 +74,7 @@ AutenticacaoFilter  ──►  PessoaServlet (Controller)
 ## Estrutura do projeto
 
 ```
-NewProject004/
+cesta-solidaria/
 ├── pom.xml
 ├── script.sql                                  # cria o banco e a tabela
 ├── frontend/                                   # build do CSS (Sass + Tailwind)
@@ -87,12 +86,11 @@ NewProject004/
     │   │   ├── classes/Pessoa.java              # Model + BCrypt
     │   │   ├── dao/PessoaDAO.java               # JDBC (CRUD + busca/paginação)
     │   │   ├── utils/Conexao.java               # Pool HikariCP
-    │   │   └── com/example/newproject004/
+    │   │   └── com/santhiago/cestasolidaria/
     │   │       ├── PessoaServlet.java           # Controller do CRUD
     │   │       ├── LoginServlet.java            # Login/Logout
     │   │       ├── AutenticacaoFilter.java      # Protege /pessoas
-    │   │       ├── HelloApplication.java        # Config JAX-RS (/api)
-    │   │       ├── HelloResource.java           # REST exemplo
+    │   │       ├── RestApplication.java        # Config JAX-RS (/api)
     │   │       └── PessoaResource.java          # REST de Pessoa (JSON)
     │   ├── resources/META-INF/beans.xml         # habilita CDI (ver nota)
     │   └── webapp/
@@ -151,8 +149,8 @@ mvnw.cmd package cargo:run    # Windows
 Na primeira vez o Cargo baixa o Tomcat. Quando aparecer
 `Press Ctrl-C to stop the container`, acesse:
 
-- Aplicação: <http://localhost:8080/NewProject004/>
-- API REST: <http://localhost:8080/NewProject004/api/pessoas>
+- Aplicação: <http://localhost:8080/cesta-solidaria/>
+- API REST: <http://localhost:8080/cesta-solidaria/api/pessoas>
 
 Primeiro uso: clique em **Criar conta** (cadastro é público), depois **Entrar**.
 A listagem e as edições exigem login.

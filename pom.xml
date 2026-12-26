@@ -4,10 +4,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.example</groupId>
-    <artifactId>NewProject004</artifactId>
+    <groupId>com.santhiago</groupId>
+    <artifactId>cesta-solidaria</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>NewProject004</name>
+    <name>Cesta Solidária</name>
     <packaging>war</packaging>
 
     <properties>
@@ -152,11 +152,11 @@
                     </configuration>
                     <deployables>
                         <deployable>
-                            <groupId>com.example</groupId>
-                            <artifactId>NewProject004</artifactId>
+                            <groupId>com.santhiago</groupId>
+                            <artifactId>cesta-solidaria</artifactId>
                             <type>war</type>
                             <properties>
-                                <context>NewProject004</context>
+                                <context>cesta-solidaria</context>
                             </properties>
                         </deployable>
                     </deployables>

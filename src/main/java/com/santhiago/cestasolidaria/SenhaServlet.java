@@ -1,4 +1,4 @@
-package com.example.newproject004;
+package com.santhiago.cestasolidaria;
 
 import classes.Pessoa;
 import dao.PessoaDAO;

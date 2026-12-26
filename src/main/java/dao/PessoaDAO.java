@@ -6,6 +6,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import classes.Pessoa;
 import utils.Conexao;
@@ -20,6 +22,8 @@ import utils.Conexao;
  * </p>
  */
 public class PessoaDAO {
+
+    private static final Logger LOGGER = Logger.getLogger(PessoaDAO.class.getName());
 
     /** Insere uma pessoa; a senha e' gravada com hash BCrypt. Papel padrao USER. */
     public boolean inserir(Pessoa p) {
@@ -36,7 +40,7 @@ public class PessoaDAO {
             stm.executeUpdate();
             return true;
         } catch (SQLException e) {
-            System.out.println("Erro ao inserir: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao inserir", e);
             return false;
         }
     }
@@ -52,7 +56,7 @@ public class PessoaDAO {
             stm.executeUpdate();
             return true;
         } catch (SQLException e) {
-            System.out.println("Erro ao atualizar: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao atualizar", e);
             return false;
         }
     }
@@ -67,7 +71,7 @@ public class PessoaDAO {
             stm.executeUpdate();
             return true;
         } catch (SQLException e) {
-            System.out.println("Erro ao atualizar status: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao atualizar status", e);
             return false;
         }
     }
@@ -82,7 +86,7 @@ public class PessoaDAO {
             stm.executeUpdate();
             return true;
         } catch (SQLException e) {
-            System.out.println("Erro ao atualizar senha: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao atualizar senha", e);
             return false;
         }
     }
@@ -101,7 +105,7 @@ public class PessoaDAO {
             stm.setString(3, email);
             return stm.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Erro ao salvar token de reset: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao salvar token de reset", e);
             return false;
         }
     }
@@ -119,7 +123,7 @@ public class PessoaDAO {
                 }
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao buscar por token: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao buscar por token", e);
         }
         return null;
     }
@@ -137,7 +141,7 @@ public class PessoaDAO {
             stm.setString(2, token);
             return stm.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Erro ao redefinir senha: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao redefinir senha", e);
             return false;
         }
     }
@@ -154,7 +158,7 @@ public class PessoaDAO {
             stm.setString(2, email);
             return stm.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Erro ao salvar token de confirmacao: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao salvar token de confirmacao", e);
             return false;
         }
     }
@@ -171,7 +175,7 @@ public class PessoaDAO {
             stm.setString(1, token);
             return stm.executeUpdate() > 0;
         } catch (SQLException e) {
-            System.out.println("Erro ao confirmar e-mail: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao confirmar e-mail", e);
             return false;
         }
     }
@@ -186,7 +190,7 @@ public class PessoaDAO {
                 return rs.next() && rs.getBoolean("email_confirmado");
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao verificar confirmacao: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao verificar confirmacao", e);
             return false;
         }
     }
@@ -203,7 +207,7 @@ public class PessoaDAO {
                 }
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao buscar hash: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao buscar hash", e);
         }
         return null;
     }
@@ -217,7 +221,7 @@ public class PessoaDAO {
             stm.executeUpdate();
             return true;
         } catch (SQLException e) {
-            System.out.println("Erro ao excluir: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao excluir", e);
             return false;
         }
     }
@@ -249,7 +253,7 @@ public class PessoaDAO {
                 }
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao listar: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao listar", e);
         }
         return lista;
     }
@@ -272,7 +276,7 @@ public class PessoaDAO {
                 }
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao contar: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao contar", e);
         }
         return 0;
     }
@@ -289,7 +293,7 @@ public class PessoaDAO {
                 }
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao buscar: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao buscar", e);
         }
         return null;
     }
@@ -311,7 +315,7 @@ public class PessoaDAO {
                 }
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao buscar por e-mail: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Erro ao buscar por e-mail", e);
         }
         return null;
     }

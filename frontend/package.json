@@ -1,5 +1,5 @@
 {
-  "name": "newproject004-frontend",
+  "name": "cesta-solidaria-frontend",
   "version": "1.0.0",
   "private": true,
   "description": "Pipeline de CSS (Sass + Tailwind) do NewProject004. Gera src/main/webapp/css/styles.css.",
